@@ -1,102 +1,60 @@
+## 5. Before-and-After Code Examples
 
+### Example 1: Subprocess Security
 
-\# AI Prompt Audit Log
+**Before – Risky approach:**
 
+```python
+subprocess.run(command, shell=True)
+```
 
+**After – Improved approach:**
 
-\## 1. Initial Prompt
+```python
+subprocess.run(
+    command,
+    shell=False,
+    timeout=10,
+    capture_output=True,
+    text=True
+)
+```
 
+**Improvement:** Using `shell=False` and a timeout reduces some execution risks.
 
+### Example 2: Context Management
 
-Build a three-agent collaborative software development squad.
+**Before – Inefficient approach:**
 
+```python
+messages = complete_conversation_history
+```
 
+**After – Improved approach:**
 
-The agents are:
+```python
+code = create_code(
+    spec,
+    iteration=cycle,
+    feedback=feedback
+)
+```
 
-\- Product Specification Agent
+**Improvement:** The Coder Agent receives the specification and relevant feedback instead of the entire conversation history.
 
-\- Coder Agent
+### Example 3: Test Verification
 
-\- Reviewer / QA Agent
+**Before – Unreliable approach:**
 
+```python
+if ai_response == "All tests passed":
+    status = "PASSED"
+```
 
+**After – Improved approach:**
 
-The agents should work together to create, test, review, and improve Python code.
+```python
+passed = result["exit_code"] == 0
+```
 
-
-
-\## 2. Problems Identified
-
-
-
-\### Problem 1: Unsafe Shell Execution
-
-Using shell=True can create security risks when executing generated code.
-
-
-
-Correction:
-
-\- Used subprocess.run()
-
-\- Set shell=False
-
-\- Added a 10-second timeout.
-
-
-
-\### Problem 2: Too Much Context
-
-Sending the complete conversation history to every agent can create unnecessary context and increase token usage.
-
-
-
-Correction:
-
-\- Send only the specification and latest QA feedback to the Coder Agent.
-
-
-
-\### Problem 3: Incorrect Test Results
-
-An AI agent might claim that code passes without actually running the tests.
-
-
-
-Correction:
-
-\- The Reviewer Agent executes pytest.
-
-\- The test exit code determines whether tests passed.
-
-
-
-\## 3. Final Improvements
-
-
-
-\- Added Pydantic schemas for structured outputs.
-
-\- Added temporary-directory test execution.
-
-\- Added a maximum of four development cycles.
-
-\- Added QA feedback to improve generated code.
-
-\- Added six automated project tests.
-
-
-
-\## 4. Final Result
-
-
-
-The project successfully completed six automated tests.
-
-
-
-Status: PASSED.
-
-
-
+**Improvement:** The system uses the actual pytest subprocess exit code to determine success.
